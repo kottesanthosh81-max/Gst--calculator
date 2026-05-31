@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title style=color:blue>GST Calculator</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #e3ababb3;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .container{
+            background: rgb(140, 195, 149);
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, select, button{
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button{
+            background-color: rgb(255, 187, 0);
+            color: rgb(87, 61, 61);
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: darkblue;
+        }
+
+        h2{
+            color: #333;
+        }
+
+        #result{
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>GST Calculator</h2>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <select id="gst">
+        <option value="5">5% GST</option>
+        <option value="12">12% GST</option>
+        <option value="18">18% GST</option>
+        <option value="28">28% GST</option>
+    </select>
+
+    <button onclick="calculateGST()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+function calculateGST()
+{
+    let amount = parseFloat(document.getElementById("amount").value);
+
+    let gst = parseFloat(document.getElementById("gst").value);
+
+    let gstAmount = (amount * gst) / 100;
+
+    let totalAmount = amount + gstAmount;
+
+    document.getElementById("result").innerHTML =
+    "GST Amount = ₹" + gstAmount.toFixed(2) +
+    "<br>Total Amount = ₹" + totalAmount.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
